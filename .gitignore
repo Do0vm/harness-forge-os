@@ -1,0 +1,16 @@
+# your agents (each is its own project)
+projects/
+# Copilot runtime data: synced copies of your notes, index, logs, local settings
+copilot/context/
+copilot/index/
+copilot/logs/
+copilot/settings.json
+copilot/captions.json
+# prompt library you build in the app
+library/
+# packages installed beside the app, secrets, caches
+pylib/
+.env
+.piptmp/
+__pycache__/
+*.pyc

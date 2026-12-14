@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HARNESS//FORGE OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>window.__errs=[];addEventListener('error',e=>__errs.push(e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno));addEventListener('unhandledrejection',e=>__errs.push('promise: '+(e.reason&&e.reason.message||e.reason)));</script>
+</head>
+<body>
+<div id="boot"><div id="bootlogo"></div><pre id="bootlog"></pre><div class="hint">click or press any key to skip</div></div>
+
+<header id="top">
+  <div class="brand" data-tip="harness">⬢ HARNESS<span>//</span>FORGE <em>OS</em></div>
+  <div id="crumb"></div>
+  <div class="status">
+    <span class="pill" id="st-ollama" data-tip="ollama">OLLAMA</span>
+    <span class="pill" id="st-claude" data-tip="claude">CLAUDE SDK</span>
+    <button class="pill btn" id="explain" data-tipt="Explain mode: hover anything to get a plain-English explanation. Press ? to toggle.">EXPLAIN: ON</button>
+    <span id="clock"></span>
+  </div>
+</header>
+
+<nav id="dock">
+  <a data-app="home" data-tipt="Home: start here, see how the pieces fit."><b>⌂</b><span>HOME</span></a>
+  <a data-app="templates" data-tipt="Templates: 12 common agent types to start from."><b>▦</b><span>TEMPLATES</span></a>
+  <a data-app="builder" data-tipt="Builder: edit everything about your agent."><b>⚙</b><span>BUILDER</span></a>
+  <a data-app="run" data-tipt="Run: test your agent live and approve its actions."><b>▶</b><span>RUN</span></a>
+  <a data-app="traces" data-tipt="Traces: replay any past run step by step."><b>≋</b><span>TRACES</span></a>
+  <a data-app="ship" data-tipt="Ship: readiness check, files, zip and deploy guide."><b>⇪</b><span>SHIP</span></a>
+  <a data-app="codex" data-tipt="Codex: every term in plain English."><b>?</b><span>CODEX</span></a>
+  <a data-app="copilot" data-tip="copilot"><b>◈</b><span>COPILOT</span></a>
+</nav>
+
+<main id="win">
+  <div class="winbar"><span class="dots"><i></i><i></i><i></i></span><span id="wintitle">HOME</span><span id="dirty"></span></div>
+  <div id="app"></div>
+</main>
+
+<footer id="cli">
+  <div id="clilog"></div>
+  <label><span class="prompt">forge@os:~$</span><input id="cmd" autocomplete="off" spellcheck="false" placeholder="type help  ·  e.g.  new support_desk my-helpdesk  ·  run  ·  traces"></label>
+</footer>
+
+<div id="tip"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="glossary.js"></script>
+<script src="charts.js"></script>
+<script src="viz3d.js"></script>
+<script src="viz3d2.js"></script>
+<script src="app.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
+<script src="app4.js"></script>
+<script src="app5.js"></script>
+</body>
+</html>
