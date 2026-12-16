@@ -2,8 +2,8 @@
 // Categorical palette validated for colour-blind separation on the dark surface.
 (function () {
   const C = ['#00a3b8', '#c08a10', '#7b6bff', '#e8508a'];
-  const ST = {allow: '#39ff88', ask: '#ffd23f', deny: '#ff4d6a', off: '#4a5a54', ok: '#39ff88', warn: '#ffd23f', bad: '#ff4d6a'};
-  const INK = '#cfe8dc', MUTED = '#6f8a80', GRID = '#14221d';
+  const ST = {allow: '#00f0ff', ask: '#f2f7ff', deny: '#ff003c', off: '#4a525c', ok: '#00f0ff', warn: '#f2f7ff', bad: '#ff003c'};  // v6 neon: cyan ok, white ask, red deny
+  const INK = '#e9eef5', MUTED = '#8f9aa8', GRID = '#1b2129';
   const NS = 'http://www.w3.org/2000/svg';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const nice = v => { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; };

@@ -11,5 +11,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Evals, red team and integrity check on all 13 templates (mock model, no keys)
+      - name: Evals, red team and integrity check on all 17 templates (mock model, no keys)
         run: python tests/regress.py

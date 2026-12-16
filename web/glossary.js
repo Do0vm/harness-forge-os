@@ -78,7 +78,7 @@ window.GLOSSARY = {
   orchestrator: {t: "Orchestrator-workers", p: "One agent plans and hands parts of the job to narrower helper agents, then checks their work.", w: "Scales to bigger jobs, but every handoff is a place for errors, so review outputs."},
   approval: {t: "Approval request", p: "The agent wants to do something gated. You see the exact tool and inputs and decide.", w: "Read the inputs, not just the tool name. That is where mistakes hide."},
   inspector: {t: "Inspector", p: "Live summary of the agent you are editing: 3D map, readiness score and context budget.", w: "Every change you make shows up here instantly."},
-  arch3d: {t: "3D harness map", p: "Centre = the model. Rings = context (cyan), guards (magenta), hooks (yellow). Outer boxes = tools, coloured by permission, taller = riskier.", w: "Drag to rotate. Hover anything for an explanation."},
+  arch3d: {t: "3D harness map", p: "Centre = the model. Rings = context (cyan), guards (pink), hooks (white). Outer boxes = tools, coloured by permission (cyan allowed, white asks first, red blocked), taller = riskier.", w: "Drag to rotate. Hover anything for an explanation."},
 };
 
 // ---- added: configure / safety / knowledge / production

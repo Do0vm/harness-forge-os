@@ -14,3 +14,8 @@ pylib/
 .piptmp/
 __pycache__/
 *.pyc
+# industry knowledge packs you build in TRAIN (your data)
+training/
+training-test/
+# local backups
+*.bak*

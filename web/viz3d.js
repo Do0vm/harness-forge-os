@@ -1,10 +1,10 @@
 // 3D harness map (three.js r128). Centre = model, rings = context / guards / hooks,
 // arcs = permission gate per tool, outer boxes = tools. replay(ev) animates trace events.
 (function () {
-  const COL = {allow: 0x39ff88, ask: 0xffd23f, deny: 0xff4d6a, off: 0x3a4a44, core: 0x39ff88, ctx: 0x00e5ff, guard: 0xff2bd6, hook: 0xffd23f, ink: 0xcfe8dc};
+  const COL = {allow: 0x00f0ff, ask: 0xf2f7ff, deny: 0xff003c, off: 0x4a525c, core: 0xf2f7ff, ctx: 0x00f0ff, guard: 0xff3d7f, hook: 0xf2f7ff, ink: 0xe9eef5};
   const live = new Set();
 
-  function label(text, color = '#cfe8dc', scale = 1) {
+  function label(text, color = '#e9eef5', scale = 1) {
     const c = document.createElement('canvas'); const g = c.getContext('2d');
     g.font = '700 44px "JetBrains Mono", Consolas, monospace';
     const w = Math.ceil(g.measureText(text).width) + 28; c.width = w; c.height = 64;
@@ -28,7 +28,7 @@
       this.theta = 0.7; this.phi = 1.05; this.dist = opts.dist || 13; this.auto = true;
       this.scene.add(new THREE.AmbientLight(0xffffff, 0.45));
       const pl = new THREE.PointLight(0xffffff, 0.9); pl.position.set(5, 9, 6); this.scene.add(pl);
-      const grid = new THREE.PolarGridHelper(6.2, 16, 6, 64, 0x0f2a20, 0x0b1c16); grid.position.y = -0.9; this.scene.add(grid);
+      const grid = new THREE.PolarGridHelper(6.2, 16, 6, 64, 0x232a33, 0x12161b); grid.position.y = -0.9; this.scene.add(grid);
       this.root = new THREE.Group(); this.scene.add(this.root);
       this.pick = []; this.nodes = {}; this.packets = []; this.flashes = [];
       this.ray = new THREE.Raycaster(); this.mouse = new THREE.Vector2();
@@ -71,7 +71,7 @@
       const core = this._mesh(new THREE.IcosahedronGeometry(0.62, 1), COL.core, {t: 'MODEL · ' + (m.id || m.provider), p: this._g('model').p, w: `Provider: ${m.provider}. ` + this._g('provider').w}, {ei: 0.5});
       const wire = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 1), new THREE.MeshBasicMaterial({color: COL.core, wireframe: true, transparent: true, opacity: 0.35}));
       this.root.add(wire); this.nodes.core = core; this.nodes.wire = wire;
-      const lab = label((m.provider === 'mock' ? 'MOCK' : (m.id || m.provider || 'model')).toUpperCase(), '#39ff88', 0.9); lab.position.set(0, 1.35, 0); this.root.add(lab);
+      const lab = label((m.provider === 'mock' ? 'MOCK' : (m.id || m.provider || 'model')).toUpperCase(), '#f2f7ff', 0.9); lab.position.set(0, 1.35, 0); this.root.add(lab);
       // context ring + docs
       const docs = (this.opts.docs || 0);
       this.nodes.ctx = this._ring(1.75, COL.ctx, -0.2, {...this._g('context'), w: `${docs} doc(s) searchable, company profile always on. ` + this._g('context').w});
@@ -101,7 +101,7 @@
           new THREE.LineBasicMaterial({color: col, transparent: true, opacity: perm === 'off' ? 0.08 : 0.28})); this.root.add(line);
         this.nodes.tools[t.name] = {box, a}; this.nodes.arcs[t.name] = pa;
       });
-      [['CONTEXT', 1.75, -0.2, '#00e5ff'], ['GUARDS', 2.55, -0.2, '#ff2bd6'], ['PERMISSIONS', 3.45, -0.2, '#cfe8dc'], ['HOOKS', 2.1, 1.25, '#ffd23f']].forEach(([s, r, y, c]) => {
+      [['CONTEXT', 1.75, -0.2, '#00f0ff'], ['GUARDS', 2.55, -0.2, '#ff3d7f'], ['PERMISSIONS', 3.45, -0.2, '#e9eef5'], ['HOOKS', 2.1, 1.25, '#f2f7ff']].forEach(([s, r, y, c]) => {
         const l = label(s, c, 0.5); l.position.copy(this._pos(r, -0.35, y + 0.22)); l.material.opacity = 0.75; this.root.add(l);
       });
     }
@@ -170,8 +170,8 @@
       this.r = new THREE.WebGLRenderer({antialias: true, alpha: true}); this.r.setSize(w, h); this.r.setPixelRatio(Math.min(2, devicePixelRatio)); el.appendChild(this.r.domElement);
       this.s = new THREE.Scene(); this.c = new THREE.PerspectiveCamera(40, w / h, 0.1, 50); this.c.position.set(0, 0, 6);
       this.g = new THREE.Group(); this.s.add(this.g);
-      [[1.0, 0x39ff88], [1.45, 0x00e5ff], [1.9, 0xff2bd6]].forEach(([r, c], i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.025, 6, 80), new THREE.MeshBasicMaterial({color: c})); m.rotation.x = 1.2 + i * 0.3; m.rotation.y = i * 0.6; this.g.add(m); });
-      this.g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 1), new THREE.MeshBasicMaterial({color: 0x39ff88, wireframe: true})));
+      [[1.0, 0xf2f7ff], [1.45, 0x00f0ff], [1.9, 0xff003c]].forEach(([r, c], i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.025, 6, 80), new THREE.MeshBasicMaterial({color: c})); m.rotation.x = 1.2 + i * 0.3; m.rotation.y = i * 0.6; this.g.add(m); });
+      this.g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 1), new THREE.MeshBasicMaterial({color: 0xf2f7ff, wireframe: true})));
       const tick = () => { if (!this.alive) return; requestAnimationFrame(tick); this.g.children.forEach((m, i) => { m.rotation.z += 0.004 * (i + 1); m.rotation.y += 0.003; }); this.r.render(this.s, this.c); }; tick();
     }
     kill() { this.alive = false; this.r.dispose(); this.r.domElement.remove(); }

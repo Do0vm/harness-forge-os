@@ -15,6 +15,8 @@ from forge.templates import TEMPLATES, CATEGORIES, BUILTINS, ARCH_INFO, RACI_ROL
 from harness import rag, infra, security as hsec, tools as htools, docmeta, data as hdata, privacy as hpriv, monitor as hmon  # noqa: E402  (runtime, put on sys.path by the generator)
 from harness import architect as harch, alm as halm, router as hrouter  # noqa: E402
 from forge import copilot as cop  # noqa: E402
+from forge import train as ftrain
+from forge import webimport as fweb  # noqa: E402  (v6 TRAIN: industry knowledge packs + datasets)
 LIBRARY = os.path.join(ROOT, "library", "prompts.json")  # the prompt library is shared by every project in this Forge
 PULLS = {}
 
@@ -201,6 +203,20 @@ def pull_model(model):
         PULLS[model] = f"error: {e}"
 
 
+def studio_info():
+    """Forge Studio (code graph + 3D architecture + model switcher) lives next to the Forge; this is how the two find each other."""
+    d = os.environ.get("FORGE_STUDIO_DIR") or os.path.join(os.path.dirname(ROOT), "forge-studio")
+    url = os.environ.get("FORGE_STUDIO_URL", "http://127.0.0.1:8830")
+    up = False
+    try:
+        with urllib.request.urlopen(url + "/api/ping", timeout=1) as r:
+            up = r.status == 200
+    except Exception:
+        pass
+    return {"dir": d, "found": os.path.isfile(os.path.join(d, "launch.pyw")), "url": url, "running": up,
+            "projects_dir": gen.PROJECTS, "forge_dir": ROOT}
+
+
 def list_projects():
     out = []
     for p in sorted(glob.glob(os.path.join(gen.PROJECTS, "*", "agent.json")), key=os.path.getmtime, reverse=True):
@@ -336,11 +352,32 @@ class H(BaseHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(data)
                 return
+            if u.path == "/api/train/industries":
+                return self._json({"industries": ftrain.INDUSTRIES})
+            if u.path == "/api/train/packs":
+                return self._json({"packs": ftrain.list_packs()})
+            if u.path == "/api/train/pack":
+                return self._json(ftrain.get(q["name"]))
+            if u.path == "/api/train/job":
+                return self._json(ftrain.job(q.get("id", "")))
+            if u.path == "/api/train/search":
+                return self._json(ftrain.search(q["name"], q.get("q", ""), int(q.get("k", 4))))
+            if u.path == "/api/train/web/staged":
+                return self._json({"staged": [{k: v for k, v in r.items() if k != "text"} | {"preview": r["text"][:1500]} for r in fweb.staged(q["name"])],
+                                   "render_available": fweb.playwright_ok()})
+            if u.path == "/api/train/file":  # read-only view of a built file, only inside that pack's folder
+                d = ftrain.pdir(q["name"])
+                fp = os.path.realpath(os.path.join(d, q.get("path", "")))
+                if not fp.startswith(d + os.sep) or not os.path.isfile(fp):
+                    return self._json({"error": "not found"}, 404)
+                return self._json({"path": q.get("path"), "text": open(fp, encoding="utf-8", errors="replace").read()[:200000]})
             if u.path == "/api/templates":
                 return self._json({"templates": TEMPLATES, "categories": CATEGORIES, "builtins": BUILTINS, "auto_tools": htools.AUTO,
                                    "arch_info": ARCH_INFO, "raci_roles": RACI_ROLES, "security_defaults": SECURITY})
             if u.path == "/api/projects":
                 return self._json(list_projects())
+            if u.path == "/api/studio":
+                return self._json(studio_info())
             if u.path == "/api/project":
                 d = gen.project_dir(q["name"])
                 docs = {}
@@ -495,9 +532,24 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self._local_only():
             return
+        origin = self.headers.get("Origin")
+        if origin and origin not in (f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"):
+            return self._json({"error": "cross-site request refused"}, 403)  # stops other web pages posting to the Forge
         u = urlparse(self.path)
         try:
             b = self._body()
+            if u.path == "/api/studio/launch":
+                st = studio_info()
+                if not st["found"]:
+                    raise ValueError("Forge Studio not found next to the Forge (set FORGE_STUDIO_DIR)")
+                proj = b.get("project")
+                target = gen.project_dir(proj) if proj else (ROOT if b.get("forge") else None)
+                if target and not os.path.isdir(target):
+                    raise ValueError("no such project")
+                py = sys.executable.replace("python.exe", "pythonw.exe") if os.path.isfile(sys.executable.replace("python.exe", "pythonw.exe")) else sys.executable
+                subprocess.Popen([py, os.path.join(st["dir"], "launch.pyw")] + ([target] if target else []), cwd=st["dir"],
+                                 creationflags=0x08000000 | 0x00000008, close_fds=True)
+                return self._json({"ok": True, "opened": target})
             if u.path == "/api/project":
                 cfg = b["config"]
                 cfg["name"] = gen.slug(cfg.get("name", "agent"))
@@ -551,6 +603,39 @@ class H(BaseHTTPRequestHandler):
                 d, paths = save_existing(cfg, "forge-copilot (approved in UI)")
                 prop["status"] = "applied"
                 return self._json({"ok": True, "status": "applied", "project": prop["project"], "paths": paths})
+            if u.path == "/api/train/create":
+                return self._json(ftrain.create(b.get("industry", ""), b.get("name", "")))
+            if u.path == "/api/train/update":
+                return self._json(ftrain.update(b["name"], b))
+            if u.path == "/api/train/upload":
+                return self._json({"ok": True, "file": ftrain.add_file(b["name"], b.get("filename"), b.get("text"), b.get("b64"))})
+            if u.path == "/api/train/file/delete":
+                return self._json(ftrain.drop_file(b["name"], b.get("filename", "")))
+            if u.path == "/api/train/build":
+                return self._json({"job": ftrain.start_build(b["name"], {k: b.get(k) for k in ("llm_model", "llm_chunks", "reindex") if b.get(k)})})
+            if u.path == "/api/train/web/fetch":
+                return self._json(fweb.fetch(b["name"], b.get("url", ""), bool(b.get("render"))))
+            if u.path == "/api/train/web/approve":
+                return self._json({"ok": True, "file": fweb.approve(b["name"], b.get("id", ""), b.get("text"))})
+            if u.path == "/api/train/web/reject":
+                return self._json(fweb.reject(b["name"], b.get("id", "")))
+            if u.path == "/api/train/stop":
+                j = ftrain.JOBS.get(b.get("job"))
+                if j:
+                    j["stop"] = True
+                return self._json({"ok": bool(j)})
+            if u.path == "/api/train/delete":
+                return self._json(ftrain.remove(b["name"]))
+            if u.path == "/api/train/ollama":
+                return self._json(ftrain.ollama_create(b["name"], b.get("model", "")))
+            if u.path == "/api/train/apply":
+                cfg, summary = ftrain.apply_to(load_cfg(b["project"]), gen.project_dir(b["project"]), b["name"])
+                d, paths = save_existing(cfg, "train-pack " + ftrain.slug(b["name"]) + " (applied in UI)")
+                try:
+                    summary["index"] = rag.build(d, load_cfg(b["project"]))
+                except Exception as e:
+                    summary["index_error"] = f"{type(e).__name__}: {e}"
+                return self._json(dict(summary, ok=True, project=b["project"], paths=paths))
             if u.path == "/api/rag/build":
                 d = gen.project_dir(b["name"])
                 return self._json(rag.build(d, load_cfg(b["name"]), force=bool(b.get("force"))))

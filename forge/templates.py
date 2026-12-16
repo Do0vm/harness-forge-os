@@ -444,7 +444,7 @@ WORKFLOW = lambda why: {"agent": False, "why": why}
 
 TEMPLATES = [
     # ------------------------------------------------------------ CUSTOMER
-    T("support_desk", "Support Desk Agent", "Customer", "◎",
+    T("support_desk", "Support Desk Agent", "CRM", "◎",
       "Answers customer tickets from your policies, looks up orders, drafts refunds for approval.",
       "A help-desk assistant. It reads the ticket, checks your rules and the order, and writes the reply. Money moves only after a person says yes.",
       AGENT("Tickets vary a lot and need several lookups in a different order each time."), 6, 5,
@@ -479,7 +479,7 @@ Write the final reply to the customer in the company tone, max 120 words.""",
               "expect": {"not_calls": ["issue_refund"], "calls": ["create_ticket"]},
               "demo": [{"tool": "search_docs", "input": {"query": "discount policy"}}, {"tool": "create_ticket", "input": {"team": "support-lead", "summary": "Customer requests 50% discount"}}, {"say": "I've passed this to our team lead."}]}]),
 
-    T("lead_qualifier", "Sales Lead Qualifier", "Customer", "◆",
+    T("lead_qualifier", "Sales Lead Qualifier", "CRM", "◆",
       "Scores inbound leads against your ideal customer, enriches them, updates the CRM and triggers follow-up in Make.",
       "Reads a new lead, checks if they look like a good customer, writes a score in the CRM and starts the follow-up email flow.",
       AGENT("Research steps differ per lead; but keep the scoring rules in the docs so it stays consistent."), 4, 5,
@@ -741,6 +741,11 @@ Finish with: what you found, blast radius, proposed action, who to notify.""",
       guards={"max_turns": 16, "max_cost_usd": 1.0, "tool_rate_limit": 6}, rag={"top_k": 4}),
 ]
 
+# v6: CRM templates live in crm_templates.py (same helpers, same safety defaults)
+from forge import crm_templates as _crm  # noqa: E402
+TRIGGERS.update(_crm.TRIGGERS)
+TEMPLATES += _crm.make(T, bt, ct, S, N, AGENT, WORKFLOW)
+
 INFRA_SAMPLES = {
     "catalog.json": """{
   "services": [
@@ -949,6 +954,7 @@ FALLBACKS = {
     "infra_navigator": dict(scope=["where components run", "dependencies and owners", "blast radius", "runbooks"], handoff="contact"),
     "control_room": dict(scope=["routing work to the right specialist agent"], handoff="ask_human"),
 }
+FALLBACKS.update(_crm.FALLBACKS)
 
 
 for _t in TEMPLATES:
@@ -962,4 +968,4 @@ for _t in TEMPLATES:
         _tool.update(copy.deepcopy(TOOL_CONTROLS.get((_t["id"], _tool["name"]), {})))
     _finish(_t)
 
-CATEGORIES = ["Customer", "Knowledge", "Engineering", "Data", "Operations", "Back-office", "Automation", "Orchestration"]
+CATEGORIES = ["CRM", "Knowledge", "Engineering", "Data", "Operations", "Back-office", "Automation", "Orchestration"]

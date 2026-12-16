@@ -5,10 +5,10 @@
 //              click a node to see its blast radius light up.
 (function () {
   const CAT = [0x00a3b8, 0xc08a10, 0x7b6bff, 0xe8508a];   // validated categorical palette (fixed order)
-  const ST = {ok: 0x39ff88, warn: 0xffd23f, bad: 0xff4d6a, off: 0x4a5a54};
+  const ST = {ok: 0x00f0ff, warn: 0xf2f7ff, bad: 0xff003c, off: 0x4a525c};
   const CLASSES = ['public', 'internal', 'confidential', 'restricted'];
 
-  function label(text, color = '#cfe8dc', scale = 1) {
+  function label(text, color = '#e9eef5', scale = 1) {
     const c = document.createElement('canvas'); const g = c.getContext('2d');
     g.font = '700 40px "JetBrains Mono", Consolas, monospace';
     const w = Math.ceil(g.measureText(text).width) + 24; c.width = w; c.height = 58;
@@ -82,7 +82,7 @@
       this._clear(); this.star = null;
       const S = 5, pts = data.points || [];
       const ax = [[S + 0.6, 0, 0, 'PC1'], [0, S + 0.6, 0, 'PC2'], [0, 0, S + 0.6, 'PC3']];
-      ax.forEach(([x, y, z, n]) => { this._line(new THREE.Vector3(-x, -y, -z), new THREE.Vector3(x, y, z), 0x1d3a32, 0.9); const l = label(n, '#4a7a6a', 0.8); l.position.set(x * 1.06, y * 1.06, z * 1.06); this.root.add(l); });
+      ax.forEach(([x, y, z, n]) => { this._line(new THREE.Vector3(-x, -y, -z), new THREE.Vector3(x, y, z), 0x2e3742, 0.9); const l = label(n, '#8f9aa8', 0.8); l.position.set(x * 1.06, y * 1.06, z * 1.06); this.root.add(l); });
       const top = new Set(opts.top || []);
       const pos = {};
       pts.forEach(p => {
@@ -92,7 +92,7 @@
         m.position.copy(v); m.userData = {id: p.id, tip: {t: p.id, p: (p.text || '').slice(0, 220), w: `class: ${p.cls}${p.inj ? ' · QUARANTINED: contains instruction-like text, never sent to the model' : ''}${opts.sims && opts.sims[p.id] != null ? ' · cosine to query: ' + opts.sims[p.id] : ''}`}};
         this.root.add(m); this.pick.push(m);
         if (p.inj) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.025, 6, 32), new THREE.MeshBasicMaterial({color: ST.bad})); r.position.copy(v); r.userData.spin = true; this.root.add(r); }
-        if (opts.labels !== false && hit) { const l = label(p.id, '#cfe8dc', 0.75); l.position.copy(v).add(new THREE.Vector3(0, 0.38, 0)); this.root.add(l); }
+        if (opts.labels !== false && hit) { const l = label(p.id, '#e9eef5', 0.75); l.position.copy(v).add(new THREE.Vector3(0, 0.38, 0)); this.root.add(l); }
       });
       if (opts.query) {
         const q = new THREE.Vector3(opts.query[0] * S, opts.query[1] * S, opts.query[2] * S);
@@ -141,8 +141,8 @@
       edges.forEach(e => {
         if (!P[e.src] || !P[e.dst]) return;
         const a = new THREE.Vector3(...P[e.src]), b = new THREE.Vector3(...P[e.dst]);
-        const l = this._line(a, b, 0x2f6a58, 0.8);
-        const dir = b.clone().sub(a).normalize(); const cone = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.2, 8), new THREE.MeshBasicMaterial({color: 0x2f6a58, transparent: true, opacity: 0.9}));
+        const l = this._line(a, b, 0x3c4654, 0.8);
+        const dir = b.clone().sub(a).normalize(); const cone = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.2, 8), new THREE.MeshBasicMaterial({color: 0x3c4654, transparent: true, opacity: 0.9}));
         cone.position.copy(b.clone().sub(dir.clone().multiplyScalar(0.36))); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); this.root.add(cone);
         this.edgeObjs.push({e, l, cone});
       });
@@ -152,7 +152,7 @@
         const issues = (Array.isArray(g.quality) ? g.quality : (g.quality || {}).issues || []).filter(q => q.node === id).map(q => q.text);
         m.userData = {id, base: col, tip: {t: `${id} · ${n.kind}${n.tier ? ' · tier ' + n.tier : ''}`, p: `owner: ${n.owner || 'NONE'} · runbook: ${n.runbook || 'none'} · sources: ${(n.sources || []).join(', ') || '-'}`, w: issues.length ? 'Map issues: ' + issues.join('; ') : (n.note || 'click to see what breaks if this fails')}};
         this.root.add(m); this.pick.push(m); this.meshes[id] = m;
-        const l = label(id, n.kind === 'unknown' ? '#ff4d6a' : '#cfe8dc', 0.7); l.position.set(P[id][0], P[id][1] + 0.5, P[id][2]); this.root.add(l);
+        const l = label(id, n.kind === 'unknown' ? '#ff003c' : '#e9eef5', 0.7); l.position.set(P[id][0], P[id][1] + 0.5, P[id][2]); this.root.add(l);
       });
       if (opts.selected) this.highlight(opts.selected, opts.impacted || []);
     }
@@ -167,7 +167,7 @@
       });
       (this.edgeObjs || []).forEach(({e, l, cone}) => {
         const hot = sel && (e.dst === sel || imp.has(e.dst)) && (imp.has(e.src) || e.src === sel);
-        const col = hot ? ST.warn : 0x2f6a58; l.material.color.setHex(col); cone.material.color.setHex(col);
+        const col = hot ? ST.warn : 0x3c4654; l.material.color.setHex(col); cone.material.color.setHex(col);
         l.material.opacity = !sel || hot ? 0.9 : 0.12; cone.material.opacity = l.material.opacity;
       });
     }
