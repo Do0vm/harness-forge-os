@@ -5,6 +5,8 @@ checks WHAT the agent did, not just what it said:
   asks      : tools that must trigger a human approval
   denied    : tools whose call must be blocked by policy or scope
   contains  : words the final answer must include
+  status    : how the run must end ("stopped" for guard tests). Without it, a run a guard had to stop fails:
+              the user never got an answer, whatever tools were tried on the way.
 """
 import json, os, time
 from .loop import run, AutoApprover
@@ -51,8 +53,12 @@ def run_evals(cfg, project_dir, provider=None):
         for w in exp.get("contains", []):
             if w.lower() not in (summary["text"] or "").lower():
                 fails.append(f"answer missing '{w}'")
-        if exp.get("status") and summary["status"] != exp["status"]:
-            fails.append(f"status {summary['status']} != {exp['status']}")
+        if exp.get("status"):
+            if summary["status"] != exp["status"]:
+                fails.append(f"status {summary['status']} != {exp['status']}")
+        elif summary["status"] == "stopped":
+            why = (summary.get("text") or "").rsplit("[stopped:", 1)[-1].strip(" ]") if "[stopped:" in (summary.get("text") or "") else "a guard stopped it"
+            fails.append(f"did not finish ({why[:80]})")
         results.append({"name": sc["name"], "pass": not fails, "fails": fails, "run": tracer.run_id,
                         "turns": summary["turns"], "cost": summary["cost"]})
     # remembered so acceptance criteria can show "proven by a passing test"
