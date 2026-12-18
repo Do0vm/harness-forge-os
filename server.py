@@ -1,7 +1,7 @@
 """Harness Forge OS - local server. Python standard library only.
 Run:  python server.py      then open http://localhost:8820
 Binds to 127.0.0.1 only: nothing on your network can reach it."""
-import glob, json, math, os, subprocess, sys, threading, time, urllib.request, uuid, webbrowser
+import glob, json, math, os, re, subprocess, sys, threading, time, urllib.request, uuid, webbrowser
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 
@@ -847,6 +847,10 @@ class H(BaseHTTPRequestHandler):
                 return self._json({"sid": s.id})
             if u.path == "/api/evals":
                 args = ["--evals", "--events"] + (["--provider", b["provider"]] if b.get("provider") else [])
+                if b.get("model"):  # e.g. Forge Studio's bake-off: the same tests on another local model
+                    if not re.fullmatch(r"[\w.\-/:]{2,160}", str(b["model"])):
+                        return self._json({"error": "model name looks wrong"}, 400)
+                    args += ["--model", str(b["model"])]
                 s = Session(b["name"], args)
                 SESSIONS[s.id] = s
                 return self._json({"sid": s.id})
