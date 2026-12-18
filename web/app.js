@@ -468,7 +468,7 @@
           <tr><td>Very hard, long, multi-step work</td><td><b class="g">Claude Fable 5.2</b>, or Opus at high effort</td></tr>
           <tr><td>Just testing the harness</td><td><b class="g">Mock</b></td></tr></tbody></table>
         <div class="note">Don't guess, measure: run the same Evals on two models and compare pass rate and cost per run.</div></div>`;
-    const items = CLAUDE.map(c => ({label: c.name.replace('Claude ', ''), value: estCost(cfg, S.cur.docs, c).cost, color: c.id === m.id ? C[0] : '#2e3742', tip: `${c.name}: ~$${estCost(cfg, S.cur.docs, c).cost.toFixed(4)} per run · ${c.note}`}));
+    const items = CLAUDE.map(c => ({label: c.name.replace('Claude ', ''), value: estCost(cfg, S.cur.docs, c).cost, color: c.id === m.id ? C[0] : '#2a2a2a', tip: `${c.name}: ~$${estCost(cfg, S.cur.docs, c).cost.toFixed(4)} per run · ${c.note}`}));
     items.push({label: 'Ollama (local)', value: 0, color: C[1], tip: 'Local models: no token cost (your hardware + electricity).'});
     Charts.hbars($('#costc'), items, {fmt: x => '$' + x.toFixed(4)});
   };
@@ -1012,6 +1012,6 @@ jobs:
     const d = document.createElement('pre'); d.id = 'selftest-result'; d.textContent = JSON.stringify(out); document.body.appendChild(d);
   }
   window.FORGE = {S, SUBV, ACT, CMDS, api, field, esc, C, ST, fmtN, markDirty, renderSub, toast, modal, closeModal, tipdot, permBadge, riskBadge,
-    scene, clone, sleep, go, save, setPath, getPath, scheduleInspector, refreshSec, mcpUnpinned, productionGate, secretsIn, SECRETISH, runEvals, evLine, CLAUDE, LOCAL_SUGGEST, APPS, TITLES, loadProject, crumb};
+    scene, clone, sleep, go, save, setPath, getPath, scheduleInspector, refreshSec, mcpUnpinned, productionGate, secretsIn, SECRETISH, runEvals, evLine, CLAUDE, LOCAL_SUGGEST, APPS, TITLES, loadProject, crumb, GROUPS, openTemplate};
   boot();
 })();

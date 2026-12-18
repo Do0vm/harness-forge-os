@@ -294,7 +294,7 @@
       <div>${['all', ...kinds].map(k => `<span class="chip ${TR.kf === k ? 'on' : ''}" data-act="trkf" data-arg="${k}">${k}</span>`).join('')}</div>
       <table class="t"><thead><tr><th>Kind</th><th>Question</th><th>Answer</th><th>Source</th></tr></thead><tbody>
         ${rows.slice(0, 200).map(x => `<tr><td><span class="qa-k ${esc(x.kind)}">${esc(x.kind)}</span></td><td>${esc(x.q)}</td><td class="muted">${esc(x.a)}</td><td class="muted">${esc(x.source)}</td></tr>`).join('')}</tbody></table>`;
-    if (kinds.length && window.Charts) Charts.bars($('#trkinds'), {labels: kinds, series: [{name: 'Q&A pairs', color: '#00a3b8', values: kinds.map(k => b.kinds[k])}], stacked: true});
+    if (kinds.length && window.Charts) Charts.bars($('#trkinds'), {labels: kinds, series: [{name: 'Q&A pairs', color: '#3dff6a', values: kinds.map(k => b.kinds[k])}], stacked: true});
   }
 
   async function tabUse(m, p) {

@@ -1,0 +1,185 @@
+/* HARNESS//FORGE v8 "SUITE": the Forge Studio look. Black field, white hairline frames, Cascadia mono type, ice white for
+   primary actions, one neon-green accent (active, selected, allowed, ok), red only for blocked or danger.
+   Microsoft-suite shell: title bar with a command box, an activity rail, the window as a tab, a status bar.
+   Loaded after style.css and theme.css; it only overrides (app8.js builds the title-bar box, palette and status bar). */
+:root{
+  --bg:#000;--panel:#000;--panel2:#050505;--line:#1f1f1f;--line2:#3a3a3a;
+  --ink:#ececec;--muted:#8c8c8c;--dim:#5e5e5e;
+  --y:#f2f7ff;--c:#3dff6a;--g:#3dff6a;--m:#bdbdbd;--v:#9a9a9a;--r:#ff5a67;
+  --yA:rgba(242,247,255,.45);--cA:rgba(61,255,106,.45);--rA:rgba(255,90,103,.5);--grd:rgba(61,255,106,.10);
+  --mono:"Cascadia Mono","Cascadia Code",Consolas,"Courier New",monospace;--disp:var(--mono);
+  --d1:none;--d2:none;--d3:0 0 0 1px #3a3a3a,0 12px 40px rgba(0,0,0,.8);--bevel:0 0 0 transparent;--cut:none;
+}
+*{border-radius:0!important}
+html,body{background:#000!important;font:12.5px/1.5 var(--mono);letter-spacing:.01em}
+body::before{display:none!important}
+::selection{background:rgba(61,255,106,.3);color:#fff}
+:focus-visible{outline:1px solid var(--c);outline-offset:1px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#000}::-webkit-scrollbar-thumb{background:#2c2c2c;border:2px solid #000}
+::-webkit-scrollbar-thumb:hover{background:#4a4a4a}
+a{color:var(--c)}
+h1,h2,h3{font-family:var(--mono)!important;text-shadow:none!important}
+h1{font:600 24px/1.2 var(--mono)!important;color:#fff!important;letter-spacing:.04em;text-transform:uppercase}
+h2{font-size:15px!important;color:#fff!important;letter-spacing:.08em;text-transform:uppercase}
+h3{font-size:12px!important;color:#fff!important;letter-spacing:.16em}
+code,kbd{background:#0a0a0a!important;border:1px solid #3a3a3a!important;color:#fff!important}
+.g,.c{color:var(--c)!important}.m{color:#bdbdbd!important}.y{color:#fff!important}.r{color:var(--r)!important}
+
+/* ---------------------------------------------------------------- shell */
+body{grid-template:"top top" 40px "dock win" 1fr "dock cli" auto "stat stat" 24px/64px 1fr!important}
+#top{display:grid!important;grid-template-columns:1fr minmax(260px,560px) 1fr;gap:10px;padding:0 8px!important;height:40px;
+  background:#000!important;border-bottom:1px solid #262626!important;box-shadow:none!important;user-select:none}
+#top::after{display:none!important}
+.brand{font:700 12px var(--mono)!important;letter-spacing:.16em!important;color:#fff!important;text-shadow:none!important;display:flex;align-items:center;gap:9px;min-width:0;overflow:hidden}
+.brand span,.brand em{color:var(--c)!important;font-style:normal}
+.brand::before{content:"";width:16px;height:16px;flex:none;border:1px solid #fff;box-shadow:inset 0 0 0 3px #000,inset 0 0 0 7px var(--c)}
+#top .status{justify-content:flex-end}
+#fcmdbox{display:flex;align-items:center;gap:8px;height:28px;border:1px solid #3a3a3a;background:#050505;padding:0 10px;color:#9a9a9a;cursor:pointer;
+  font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;min-width:0}
+#fcmdbox:hover{border-color:#fff;color:#fff}#fcmdbox .ic{color:var(--c)}#fcmdbox kbd{margin-left:auto;font-size:10px}
+#fcmdlabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#explain{background:#f2f7ff!important;color:#000!important;border:1px solid #fff!important;font-weight:700;box-shadow:none!important}
+#explain:not(.on){background:transparent!important;color:#e0e0e0!important;border-color:#4a4a4a!important}
+
+/* activity rail (left) */
+#dock{background:#000!important;border-right:1px solid #262626!important;padding:6px 6px!important;gap:2px!important;box-shadow:none!important;overflow-y:auto}
+#dock a{border:0!important;background:none!important;box-shadow:none!important;clip-path:none!important;transform:none!important;padding:7px 0 6px!important;
+  color:#8c8c8c!important;position:relative;transition:color .12s,background .12s}
+#dock a b{font-size:18px!important;text-shadow:none!important}
+#dock a span{font-size:8.5px!important;letter-spacing:.14em!important}
+#dock a:hover{color:#fff!important;background:#0f0f0f!important}
+#dock a.on{color:#fff!important;background:#0a0a0a!important}
+#dock a.on::before{content:"";position:absolute;left:-6px;top:8px;bottom:8px;width:2px;background:var(--c)}
+
+/* window = one docked document tab */
+#win{margin:0!important;border:0!important;border-radius:0!important;background:#000!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.winbar{height:34px;padding:0!important;background:#000!important;border-bottom:1px solid #262626!important;gap:0!important}
+.winbar .dots{display:none!important}
+#wintitle{height:100%;display:flex;align-items:center;padding:0 16px;border-right:1px solid #262626;background:#0a0a0a;color:#fff!important;
+  font:600 11px var(--mono)!important;letter-spacing:.16em!important;position:relative}
+#wintitle::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--c)}
+#dirty{padding:0 14px;color:var(--c)!important;font-size:11px;letter-spacing:.1em}
+#app{padding:18px 22px 26px!important}
+
+/* bottom CLI = the terminal panel */
+#cli{margin:0!important;border:0!important;border-top:1px solid #262626!important;background:#000!important;box-shadow:none!important;padding:4px 12px 5px!important}
+.prompt{color:var(--c)!important}
+#cmd{caret-color:var(--c)!important;color:#fff}
+#clilog .ok{color:var(--c)!important}#clilog .err{color:var(--r)!important}
+
+/* status bar */
+#fstatus{grid-area:stat;display:flex;align-items:center;gap:2px;height:24px;padding:0 6px;background:#000;border-top:1px solid #262626;
+  font:11px var(--mono);letter-spacing:.06em;color:#cfcfcf;user-select:none;overflow:hidden;white-space:nowrap}
+#fstatus .si{padding:0 8px;height:100%;display:flex;align-items:center;gap:6px}
+#fstatus .si.accent{background:#f2f2f2;color:#000;font-weight:700}
+#fstatus .sp{flex:1}
+#fstatus #crumb{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#bdbdbd!important;text-transform:uppercase}
+#fstatus #crumb .g{color:#fff!important}
+#fstatus .pill{border:0!important;background:none!important;box-shadow:none!important;padding:0 8px!important;height:100%;display:flex;align-items:center;font-size:11px!important;text-transform:uppercase;letter-spacing:.06em}
+#fstatus .pill.on{color:#e0e0e0!important}#fstatus .pill.on::before{content:"";width:7px;height:7px;background:var(--c);margin-right:6px;display:inline-block}
+#fstatus .pill.off{color:#e0e0e0!important}#fstatus .pill.off::before{content:"";width:7px;height:7px;background:var(--r);margin-right:6px;display:inline-block}
+#fstatus #clock{color:#fff!important;font-family:var(--mono)!important;letter-spacing:.08em;padding:0 8px;min-width:0}
+
+/* ---------------------------------------------------------------- surfaces: hairline frames + corner ticks, no glow */
+.card,.tcard,.toolrow,.lane,.stream,.xg,.lc,.tt,.steps div,.cplog,.cpmsg.a,.prac,.mini3d,.big3d,.hero3d,.kpi,.pitem,.ind,.hitcard{
+  background:#050505!important;border:1px solid #2a2a2a!important;box-shadow:none!important;clip-path:none!important}
+.mini3d,.big3d,.hero3d{background:#000!important}
+.card,.tcard{position:relative;transition:border-color .12s!important;transform:none!important}
+.card::before,.tcard::before{content:"";position:absolute;left:-1px;top:-1px;width:9px;height:9px;border-left:1px solid #fff;border-top:1px solid #fff;pointer-events:none}
+.tcard::after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-right:1px solid #fff;border-bottom:1px solid #fff;pointer-events:none}
+.card:hover,.tcard:hover,.tilt:hover{border-color:#6a6a6a!important;box-shadow:none!important}
+.tilt,.tilt:hover,.tcard:hover{transform:none!important}
+.card.hot{border-color:var(--cA)!important}
+.card .k,.kpi .l{color:#8c8c8c!important;letter-spacing:.16em}
+.card .big,.kpi .v{color:#fff!important;text-shadow:none!important;font-family:var(--mono)!important;font-weight:600!important}
+.kpi .v.c{color:var(--c)!important}.kpi .v.r{color:var(--r)!important}
+.tcard .gl,.ind .gl{color:#fff!important;text-shadow:none!important}
+.tcard .cat{color:var(--c)!important}
+.stream,.cplog,.trlog{background:#000!important}
+
+/* ---------------------------------------------------------------- controls */
+.btn{background:transparent!important;border:1px solid #4a4a4a!important;color:#ececec!important;box-shadow:none!important;clip-path:none!important;
+  font:600 11px var(--mono)!important;letter-spacing:.1em!important;text-transform:uppercase}
+.btn:hover{border-color:#fff!important;color:#fff!important;background:transparent!important}
+.btn.pri{background:#f2f7ff!important;color:#000!important;border-color:#fff!important;font-weight:700!important}
+.btn.pri:hover{background:#fff!important;box-shadow:0 0 14px rgba(255,255,255,.3)!important}
+.btn.warn{border-color:var(--rA)!important;color:var(--r)!important}.btn.warn:hover{background:var(--r)!important;color:#000!important}
+.btn.cy{border-color:var(--cA)!important;color:var(--c)!important}.btn.cy:hover{background:var(--c)!important;color:#000!important}
+.btn:disabled{opacity:.4}
+.chip{background:transparent!important;border:1px solid #4a4a4a!important;color:#cfcfcf!important}
+.chip.on{background:var(--c)!important;color:#000!important;border-color:var(--c)!important;font-weight:700}
+.pill{background:transparent!important;box-shadow:none!important;text-transform:uppercase;letter-spacing:.06em}
+.badge{text-transform:uppercase}
+input[type=text],input[type=number],input[type=search],select,textarea{background:#000!important;border:1px solid #3a3a3a!important;box-shadow:none!important;color:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--c)!important;box-shadow:0 0 0 1px var(--c)!important}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:#3dff6a}
+label.f>span{color:#8c8c8c!important}
+.tog input{background:#0a0a0a!important;border-color:#4a4a4a!important}
+.tog input::after{background:#8c8c8c!important}
+.tog input:checked{background:var(--grd)!important;border-color:var(--c)!important}.tog input:checked::after{background:var(--c)!important}
+.b-allow,.b-agent,.b-low{color:var(--c)!important;border-color:var(--cA)!important}
+.b-ask,.b-flow,.b-medium{color:#fff!important;border-color:var(--yA)!important}
+.b-deny,.b-high{color:var(--r)!important;border-color:var(--rA)!important}
+.pm label.on.allow{background:var(--c)!important;color:#000!important}.pm label.on.ask{background:#f2f7ff!important;color:#000!important}.pm label.on.deny{background:var(--r)!important;color:#000!important}
+
+/* builder side list = a tree with a selected row */
+.subnav a{border:0!important;color:#bdbdbd}
+.subnav a:hover{background:#0f0f0f!important;color:#fff}
+.subnav a.on{background:var(--grd)!important;color:#fff!important;box-shadow:inset 2px 0 0 var(--c)!important}
+.subnav .sng{color:#fff!important;letter-spacing:.18em}
+table.t th{color:#8c8c8c!important;border-bottom-color:#3a3a3a!important}
+table.t td{border-bottom-color:#1a1a1a!important}
+table.t tr.sel td,table.t tbody tr:hover td{background:var(--grd)!important}
+.note{background:#0a0a0a!important;border-left:3px solid var(--c)!important;color:#dcdcdc}
+.note.warn{border-left-color:#f2f7ff!important}.note.bad{border-left-color:var(--r)!important}
+.honest{background:#0a0a0a!important;border-left-color:var(--c)!important}
+.sec-title::after{background:#262626!important}
+.sec-title h3::before{content:"// ";color:var(--c)!important}
+.steps b{color:#fff!important}
+.check.ok .ic{color:var(--c)!important}
+.final{border-color:var(--cA)!important;background:var(--grd)!important}
+.ftree div:hover,.ftree div.on{background:var(--grd)!important;color:#fff!important}
+.ev:hover,.ev.sel{background:var(--grd)!important}
+.ev .kd.model_call,.lane h3,.gloss .card b,.cpmsg.a .who,.cpcode .cpbar{color:#fff!important}
+.cpmsg.u{background:#0a0a0a!important;border-color:#3a3a3a!important}
+
+/* CRM journey + TRAIN flow: flat tiles, no perspective */
+.pipe{perspective:none!important}
+.stage{transform:none!important;clip-path:none!important;background:#050505!important;border:1px solid #2a2a2a!important;box-shadow:none!important;margin-right:-1px}
+.stage:hover{transform:none!important;border-color:#6a6a6a!important;background:#0a0a0a!important}
+.stage .sn{color:var(--c)!important}.stage .st{color:#fff!important}
+.stage .ag{clip-path:none!important;background:#000!important;border-color:#2a2a2a!important}
+.stage .ag:hover{border-color:#fff!important;color:#fff!important}
+.stage .ag i{color:var(--c)!important}
+.trflow div{clip-path:none!important;background:#050505!important;border-color:#2a2a2a!important}
+.trflow div.on{background:#f2f7ff!important;color:#000!important}
+.trflow div.done b::after{color:var(--c)!important}
+.drop{border-color:#4a4a4a!important;background:#050505!important}.drop.over{border-color:var(--c)!important;background:var(--grd)!important}
+.drop b{color:#fff!important}
+.prog{background:#0a0a0a!important;border-color:#3a3a3a!important}.prog i{background:var(--c)!important;box-shadow:none!important}
+
+/* ---------------------------------------------------------------- overlays */
+#tip{background:#000!important;border:1px solid #4a4a4a!important;border-left:3px solid var(--c)!important;box-shadow:0 12px 40px rgba(0,0,0,.8)!important;backdrop-filter:none!important}
+#tip b{color:#fff!important}#tip .w{color:#bdbdbd!important}
+#modal{background:rgba(0,0,0,.75)!important;backdrop-filter:none!important}
+#modal .box{background:#000!important;border:1px solid #4a4a4a!important;clip-path:none!important;box-shadow:0 12px 40px rgba(0,0,0,.8)!important}
+#modal .box.ask{border-color:#fff!important}
+#toast div{background:#000!important;border:1px solid #3a3a3a!important;border-left:3px solid var(--c)!important;color:#ececec!important;box-shadow:none!important}
+#toast div.err{border-left-color:var(--r)!important;color:#ffb3b9!important}
+#boot{background:#000!important}
+#bootlog{color:#d6d6d6!important}#boot .hint{color:#6a6a6a!important}
+
+/* command palette (app8.js) */
+#fpal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.35)}
+.fpal-box{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:min(640px,92vw);background:#000;border:1px solid #4a4a4a;box-shadow:0 12px 40px rgba(0,0,0,.85);padding:6px}
+.fpal-box::before{content:"";position:absolute;left:-1px;top:-1px;width:9px;height:9px;border-left:1px solid #fff;border-top:1px solid #fff}
+#fpalin{width:100%;height:32px;font:13px var(--mono)}
+#fpallist{max-height:55vh;overflow:auto;margin-top:4px}
+.fpi{display:flex;align-items:center;gap:10px;padding:6px 10px;cursor:pointer;font-size:12.5px;color:#dcdcdc}
+.fpi.on{background:var(--grd);box-shadow:inset 2px 0 0 var(--c);color:#fff}
+.fpi .fg{min-width:78px;font-size:10px;letter-spacing:.14em;color:#8c8c8c;text-transform:uppercase}
+.fpi .fd{margin-left:auto;color:#6a6a6a;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%}
+.fpi mark{background:none;color:var(--c);font-weight:700}
+.fpempty{padding:12px;color:#8c8c8c}
+
+@media (max-width:1100px){body{grid-template:"top top" 40px "dock win" 1fr "dock cli" auto "stat stat" 24px/56px 1fr!important}#fcmdbox kbd{display:none}#fstatus #crumb{display:none}}

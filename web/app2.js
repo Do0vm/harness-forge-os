@@ -30,7 +30,7 @@
   }
   function heatmap(labels, M, title) {
     return `<div class="heat"><div class="k">${esc(title)}</div><table><tr><th></th>${labels.map((_, i) => `<th>${i + 1}</th>`).join('')}</tr>
-      ${M.map((row, i) => `<tr><th data-tipt="${esc(labels[i])}">${i + 1}</th>${row.map((v, j) => `<td style="background:${seq(v)};color:${v > 0.62 ? '#120408' : '#e9eef5'}" data-tipt="${esc(`"${labels[i]}" vs "${labels[j]}": cosine ${v.toFixed(3)}`)}">${v.toFixed(2)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+      ${M.map((row, i) => `<tr><th data-tipt="${esc(labels[i])}">${i + 1}</th>${row.map((v, j) => `<td style="background:${seq(v)};color:${v > 0.62 ? '#0a0a0a' : '#e9eef5'}" data-tipt="${esc(`"${labels[i]}" vs "${labels[j]}": cosine ${v.toFixed(3)}`)}">${v.toFixed(2)}</td>`).join('')}</tr>`).join('')}</table></div>`;
   }
 
   // ================================================================ SKILLS
@@ -139,16 +139,16 @@
   function drawTeam(el, cfg) {
     const subs = cfg.subagents || []; const W = Math.max(520, el.clientWidth || 700); const rowH = 64; const H = Math.max(110, subs.length * rowH + 30);
     const short = cfg.name.length > 18 ? cfg.name.slice(0, 17) + '…' : cfg.name;
-    const lead = `<g data-tipt="${esc('The lead agent (' + cfg.name + '): talks to the user, plans, delegates and reviews.')}"><rect x="20" y="${H / 2 - 30}" width="210" height="60" rx="8" fill="#08090c" stroke="${C[0]}" stroke-width="2"/>
-      <text x="125" y="${H / 2 - 9}" fill="#8f9aa8" font-size="10.5" letter-spacing="2" text-anchor="middle">LEAD AGENT</text>
+    const lead = `<g data-tipt="${esc('The lead agent (' + cfg.name + '): talks to the user, plans, delegates and reviews.')}"><rect x="20" y="${H / 2 - 30}" width="210" height="60" rx="8" fill="#050505" stroke="${C[0]}" stroke-width="2"/>
+      <text x="125" y="${H / 2 - 9}" fill="#8c8c8c" font-size="10.5" letter-spacing="2" text-anchor="middle">LEAD AGENT</text>
       <text x="125" y="${H / 2 + 7}" fill="#e9eef5" font-size="12.5" font-weight="700" text-anchor="middle">${esc(short)}</text>
-      <text x="125" y="${H / 2 + 22}" fill="#8f9aa8" font-size="10.5" text-anchor="middle">${cfg.tools.filter(t => t.permission !== 'off').length} tools · ${cfg.guards.max_turns} turns max</text></g>`;
-    const kids = subs.map((s, i) => { const y = 16 + i * rowH; const on = s.enabled !== false; const col = on ? C[2] : '#5d6673';
+      <text x="125" y="${H / 2 + 22}" fill="#8c8c8c" font-size="10.5" text-anchor="middle">${cfg.tools.filter(t => t.permission !== 'off').length} tools · ${cfg.guards.max_turns} turns max</text></g>`;
+    const kids = subs.map((s, i) => { const y = 16 + i * rowH; const on = s.enabled !== false; const col = on ? C[2] : '#5e5e5e';
       return `<path d="M230 ${H / 2} C ${W * 0.38} ${H / 2}, ${W * 0.38} ${y + 26}, ${W * 0.46} ${y + 26}" fill="none" stroke="${col}" stroke-width="1.5" ${on ? '' : 'stroke-dasharray="4 4"'}/>
-        <g data-tipt="${esc(`${s.name}: ${s.description || ''} · tools: ${(s.tools || []).join(', ') || 'none'} · max ${s.max_turns || 6} turns`)}"><rect x="${W * 0.46}" y="${y}" width="${W * 0.5}" height="52" rx="8" fill="#08090c" stroke="${col}" stroke-width="1.5"/>
+        <g data-tipt="${esc(`${s.name}: ${s.description || ''} · tools: ${(s.tools || []).join(', ') || 'none'} · max ${s.max_turns || 6} turns`)}"><rect x="${W * 0.46}" y="${y}" width="${W * 0.5}" height="52" rx="8" fill="#050505" stroke="${col}" stroke-width="1.5"/>
         <text x="${W * 0.46 + 12}" y="${y + 21}" fill="#e9eef5" font-size="12.5" font-weight="700">${esc(s.name)}${on ? '' : ' (disabled)'}</text>
-        <text x="${W * 0.46 + 12}" y="${y + 39}" fill="#8f9aa8" font-size="11">${esc(((s.tools || []).join(', ') || 'no tools') + ' · ' + (s.max_turns || 6) + ' turns' + (s.model ? ' · ' + s.model : ''))}</text></g>`; }).join('');
-    el.innerHTML = `<svg width="${W}" height="${H}" style="max-width:100%">${lead}${kids || `<text x="${W * 0.46}" y="${H / 2 + 4}" fill="#8f9aa8" font-size="12">no subagents</text>`}</svg>`;
+        <text x="${W * 0.46 + 12}" y="${y + 39}" fill="#8c8c8c" font-size="11">${esc(((s.tools || []).join(', ') || 'no tools') + ' · ' + (s.max_turns || 6) + ' turns' + (s.model ? ' · ' + s.model : ''))}</text></g>`; }).join('');
+    el.innerHTML = `<svg width="${W}" height="${H}" style="max-width:100%">${lead}${kids || `<text x="${W * 0.46}" y="${H / 2 + 4}" fill="#8c8c8c" font-size="12">no subagents</text>`}</svg>`;
   }
   ACT.addsub = () => { const c = S.cur.cfg; let n = 'helper', k = 2; while (c.subagents.some(s => s.name === n)) n = 'helper' + k++;
     c.subagents.push({name: n, enabled: true, description: 'what this helper is for', system: 'You are a helper. Return a short factual result.', tools: [], max_turns: 4, model: '', retrieve: true, demo: [{say: `(${n}) result`}]}); markDirty(); renderSub(); };
@@ -507,19 +507,19 @@
   function drawArch(el, cfg, A, ev) {
     const a = cfg.architecture; const W = Math.max(760, el.clientWidth || 900), bw = (W - 140) / 4, bh = 70;
     const box = (k, x, y, w) => { const s = a[k] || {}; const col = stCol(s.status);
-      return `<g data-tipt="${esc(`${A[k].title}: ${A[k].text} · choice: ${s.choice || 'not chosen'} · evidence: ${ev[k] || '-'}`)}"><rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="8" fill="#08090c" stroke="${col}" stroke-width="2"/>
+      return `<g data-tipt="${esc(`${A[k].title}: ${A[k].text} · choice: ${s.choice || 'not chosen'} · evidence: ${ev[k] || '-'}`)}"><rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="8" fill="#050505" stroke="${col}" stroke-width="2"/>
         <text x="${x + w / 2}" y="${y + 26}" fill="#e9eef5" font-size="12.5" font-weight="700" text-anchor="middle">${esc(A[k].title.toUpperCase())}</text>
-        <text x="${x + w / 2}" y="${y + 46}" fill="#8f9aa8" font-size="11" text-anchor="middle">${esc((s.choice || 'not chosen').slice(0, Math.floor(w / 7)))}</text></g>`; };
-    const arrow = (x1, y1, x2, y2, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#3c4654" stroke-width="1.6" ${dash ? 'stroke-dasharray="4 4"' : ''} marker-end="url(#ah)"/>`;
+        <text x="${x + w / 2}" y="${y + 46}" fill="#8c8c8c" font-size="11" text-anchor="middle">${esc((s.choice || 'not chosen').slice(0, Math.floor(w / 7)))}</text></g>`; };
+    const arrow = (x1, y1, x2, y2, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#3a3a3a" stroke-width="1.6" ${dash ? 'stroke-dasharray="4 4"' : ''} marker-end="url(#ah)"/>`;
     const top = ['entry', 'agent_service', 'policy', 'sandbox'], bottom = ['secrets', 'network', 'observability', 'data'];
     const X = i => 70 + i * (bw + 0); const y1 = 30, y2 = 170;
-    el.innerHTML = `<svg width="${W}" height="${y2 + bh + 30}" style="max-width:100%"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3c4654"/></marker></defs>
-      <text x="8" y="${y1 + 40}" fill="#8f9aa8" font-size="11">users</text>${arrow(42, y1 + 36, X(0) + 6, y1 + 36)}
+    el.innerHTML = `<svg width="${W}" height="${y2 + bh + 30}" style="max-width:100%"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3a3a3a"/></marker></defs>
+      <text x="8" y="${y1 + 40}" fill="#8c8c8c" font-size="11">users</text>${arrow(42, y1 + 36, X(0) + 6, y1 + 36)}
       ${top.map((k, i) => box(k, X(i) + 8, y1, bw - 16)).join('')}
       ${top.slice(0, 3).map((k, i) => arrow(X(i) + bw - 8, y1 + 36, X(i + 1) + 8, y1 + 36)).join('')}
-      <text x="${X(4) - 2}" y="${y1 + 40}" fill="#8f9aa8" font-size="11">APIs</text>
+      <text x="${X(4) - 2}" y="${y1 + 40}" fill="#8c8c8c" font-size="11">APIs</text>
       ${bottom.map((k, i) => box(k, X(i) + 8, y2, bw - 16)).join('')}
       ${bottom.map((k, i) => arrow(X(i) + bw / 2, y2, X(1) + bw / 2 + (i - 1.5) * 12, y1 + bh + 2, true)).join('')}
-      <text x="${W / 2}" y="${y2 + bh + 22}" fill="#8f9aa8" font-size="10.5" text-anchor="middle">bottom row is cross-cutting: every request passes through these</text></svg>`;
+      <text x="${W / 2}" y="${y2 + bh + 22}" fill="#8c8c8c" font-size="10.5" text-anchor="middle">bottom row is cross-cutting: every request passes through these</text></svg>`;
   }
 })();

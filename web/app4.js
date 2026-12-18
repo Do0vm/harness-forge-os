@@ -287,7 +287,7 @@
     let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="release pipeline">`;
     nodes.forEach(([k, ver], i) => {
       const x = i * (bw + gap), on = k === 'dev' || !!j.envs[k];
-      s += `<g data-tip="environments"><rect x="${x + 1}" y="22" width="${bw - 2}" height="64" rx="8" fill="#000" stroke="${on ? C[0] : '#262d36'}" stroke-width="1.5"/>
+      s += `<g data-tip="environments"><rect x="${x + 1}" y="22" width="${bw - 2}" height="64" rx="8" fill="#000" stroke="${on ? C[0] : '#262626'}" stroke-width="1.5"/>
         <text x="${x + bw / 2}" y="46" fill="#cfe" font-size="12" text-anchor="middle" letter-spacing="2">${esc(String(L[k] || k).split('(')[0].trim().toUpperCase())}</text>
         <text x="${x + bw / 2}" y="70" fill="${on ? C[0] : '#567'}" font-size="15" font-weight="700" text-anchor="middle">${esc(ver)}</text></g>`;
       if (i < 3) {

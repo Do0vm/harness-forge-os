@@ -1,7 +1,7 @@
 // 3D harness map (three.js r128). Centre = model, rings = context / guards / hooks,
 // arcs = permission gate per tool, outer boxes = tools. replay(ev) animates trace events.
 (function () {
-  const COL = {allow: 0x00f0ff, ask: 0xf2f7ff, deny: 0xff003c, off: 0x4a525c, core: 0xf2f7ff, ctx: 0x00f0ff, guard: 0xff3d7f, hook: 0xf2f7ff, ink: 0xe9eef5};
+  const COL = {allow: 0x3dff6a, ask: 0xf2f7ff, deny: 0xff5a67, off: 0x4a4a4a, core: 0xf2f7ff, ctx: 0x3dff6a, guard: 0xbdbdbd, hook: 0xf2f7ff, ink: 0xe9eef5};
   const live = new Set();
 
   function label(text, color = '#e9eef5', scale = 1) {
@@ -28,7 +28,7 @@
       this.theta = 0.7; this.phi = 1.05; this.dist = opts.dist || 13; this.auto = true;
       this.scene.add(new THREE.AmbientLight(0xffffff, 0.45));
       const pl = new THREE.PointLight(0xffffff, 0.9); pl.position.set(5, 9, 6); this.scene.add(pl);
-      const grid = new THREE.PolarGridHelper(6.2, 16, 6, 64, 0x232a33, 0x12161b); grid.position.y = -0.9; this.scene.add(grid);
+      const grid = new THREE.PolarGridHelper(6.2, 16, 6, 64, 0x262626, 0x0a0a0a); grid.position.y = -0.9; this.scene.add(grid);
       this.root = new THREE.Group(); this.scene.add(this.root);
       this.pick = []; this.nodes = {}; this.packets = []; this.flashes = [];
       this.ray = new THREE.Raycaster(); this.mouse = new THREE.Vector2();
@@ -101,7 +101,7 @@
           new THREE.LineBasicMaterial({color: col, transparent: true, opacity: perm === 'off' ? 0.08 : 0.28})); this.root.add(line);
         this.nodes.tools[t.name] = {box, a}; this.nodes.arcs[t.name] = pa;
       });
-      [['CONTEXT', 1.75, -0.2, '#00f0ff'], ['GUARDS', 2.55, -0.2, '#ff3d7f'], ['PERMISSIONS', 3.45, -0.2, '#e9eef5'], ['HOOKS', 2.1, 1.25, '#f2f7ff']].forEach(([s, r, y, c]) => {
+      [['CONTEXT', 1.75, -0.2, '#3dff6a'], ['GUARDS', 2.55, -0.2, '#bdbdbd'], ['PERMISSIONS', 3.45, -0.2, '#e9eef5'], ['HOOKS', 2.1, 1.25, '#f2f7ff']].forEach(([s, r, y, c]) => {
         const l = label(s, c, 0.5); l.position.copy(this._pos(r, -0.35, y + 0.22)); l.material.opacity = 0.75; this.root.add(l);
       });
     }
@@ -170,7 +170,7 @@
       this.r = new THREE.WebGLRenderer({antialias: true, alpha: true}); this.r.setSize(w, h); this.r.setPixelRatio(Math.min(2, devicePixelRatio)); el.appendChild(this.r.domElement);
       this.s = new THREE.Scene(); this.c = new THREE.PerspectiveCamera(40, w / h, 0.1, 50); this.c.position.set(0, 0, 6);
       this.g = new THREE.Group(); this.s.add(this.g);
-      [[1.0, 0xf2f7ff], [1.45, 0x00f0ff], [1.9, 0xff003c]].forEach(([r, c], i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.025, 6, 80), new THREE.MeshBasicMaterial({color: c})); m.rotation.x = 1.2 + i * 0.3; m.rotation.y = i * 0.6; this.g.add(m); });
+      [[1.0, 0xf2f7ff], [1.45, 0x3dff6a], [1.9, 0xff5a67]].forEach(([r, c], i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.025, 6, 80), new THREE.MeshBasicMaterial({color: c})); m.rotation.x = 1.2 + i * 0.3; m.rotation.y = i * 0.6; this.g.add(m); });
       this.g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 1), new THREE.MeshBasicMaterial({color: 0xf2f7ff, wireframe: true})));
       const tick = () => { if (!this.alive) return; requestAnimationFrame(tick); this.g.children.forEach((m, i) => { m.rotation.z += 0.004 * (i + 1); m.rotation.y += 0.003; }); this.r.render(this.s, this.c); }; tick();
     }

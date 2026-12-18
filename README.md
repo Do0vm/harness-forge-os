@@ -48,9 +48,11 @@ Design rules it follows:
 <td><img src="docs/img/copilot-apply.png"><br><sub><b>Copilot:</b> a proposal applied only after human approval, and logged.</sub></td></tr>
 <tr><td><img src="docs/img/train.png"><br><sub><b>TRAIN:</b> industry knowledge packs, with what "training" honestly means here.</sub></td>
 <td><img src="docs/img/studio.png"><br><sub><b>STUDIO:</b> open any agent project in Forge Studio.</sub></td></tr>
+<tr><td><img src="docs/img/palette.png"><br><sub><b>Command palette</b> (Ctrl+K): every page, builder view, template, project, CLI command and Codex term.</sub></td>
+<td><img src="docs/img/b-overview.png"><br><sub><b>Builder:</b> the agent in 3D, ship readiness and context per call.</sub></td></tr>
 </table>
 
-<sub>Some screenshots above show the earlier red-and-yellow theme. The current theme is white neon on black, with cyan for allowed and data and red reserved for blocked and danger.</sub>
+<sub>Some screenshots above show earlier themes. The current look matches Forge Studio: black, ice white and neon green in a Microsoft-suite layout (title-bar command box, activity bar, status bar, Ctrl+K command palette). Green means allowed; red is reserved for blocked and danger. No web fonts are loaded.</sub>
 
 ## 17 templates
 

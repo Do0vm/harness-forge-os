@@ -1,9 +1,9 @@
 // Small SVG chart kit. Thin marks, recessive axes, hover tooltips via data-tipt.
 // Categorical palette validated for colour-blind separation on the dark surface.
 (function () {
-  const C = ['#00a3b8', '#c08a10', '#7b6bff', '#e8508a'];
-  const ST = {allow: '#00f0ff', ask: '#f2f7ff', deny: '#ff003c', off: '#4a525c', ok: '#00f0ff', warn: '#f2f7ff', bad: '#ff003c'};  // v6 neon: cyan ok, white ask, red deny
-  const INK = '#e9eef5', MUTED = '#8f9aa8', GRID = '#1b2129';
+  const C = ['#3dff6a', '#f2f7ff', '#8c8c8c', '#1fae4a'];
+  const ST = {allow: '#3dff6a', ask: '#f2f7ff', deny: '#ff5a67', off: '#4a4a4a', ok: '#3dff6a', warn: '#f2f7ff', bad: '#ff5a67'};  // v6 neon: cyan ok, white ask, red deny
+  const INK = '#e9eef5', MUTED = '#8c8c8c', GRID = '#262626';
   const NS = 'http://www.w3.org/2000/svg';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const nice = v => { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; };
@@ -98,7 +98,7 @@
       <text x="12" y="${T + ph / 2}" fill="${MUTED}" font-size="11" text-anchor="middle" transform="rotate(-90 12 ${T + ph / 2})">${esc(yl)}</text>`);
     pts.forEach(p => { const x = L + pw * p.x / 10, y = T + ph - ph * p.y / 10;
       add(s, `<g class="pt" data-id="${esc(p.id || '')}" data-tipt="${esc(p.tip || p.label)}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/>
-        <circle cx="${x}" cy="${y}" r="5.5" fill="${p.color}" stroke="#05080a" stroke-width="2"/>
+        <circle cx="${x}" cy="${y}" r="5.5" fill="${p.color}" stroke="#000000" stroke-width="2"/>
         <text x="${p.x >= 8 ? x - 9 : x + 9}" y="${y + 4}" fill="${INK}" font-size="10" text-anchor="${p.x >= 8 ? 'end' : 'start'}">${esc(p.label)}</text></g>`); });
     legend(el, series);
   }
